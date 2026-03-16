@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boutique Beauté Pro</title>
+<script src="https://js.stripe.com/v3/"></script>
+<style>
+body{font-family:Arial;margin:0;background:#fafafa}
+header{background:#ff4da6;color:white;padding:25px;text-align:center}
+h1{margin:0}
+.container{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;padding:30px}
+.card{background:white;border-radius:12px;padding:15px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+.card img{width:100%;border-radius:10px}
+.price{font-size:18px;font-weight:bold;margin:10px 0}
+button{background:#ff4da6;border:none;color:white;padding:10px 15px;border-radius:6px;cursor:pointer}
+button:hover{opacity:0.9}
+.cart{position:fixed;top:20px;right:20px;background:white;padding:15px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,0.2)}
+footer{text-align:center;padding:20px;background:#222;color:white;margin-top:40px}
+.checkout{margin-top:10px;background:#222}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Boutique Beauté</h1>
+<p>Produits de beauté premium</p>
+</header>
+
+<div class="cart">
+<h3>Panier</h3>
+<ul id="cart-items"></ul>
+<p>Total : <span id="total">0</span> €</p>
+<button class="checkout" onclick="checkout()">Payer</button>
+</div>
+
+<div class="container">
+
+<div class="card">
+<img src="https://via.placeholder.com/300" alt="creme">
+<h3>Crème Hydratante</h3>
+<p class="price">15 €</p>
+<button onclick="addToCart('Crème Hydratante',15)">Ajouter</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/300" alt="huile">
+<h3>Huile Visage Naturelle</h3>
+<p class="price">12 €</p>
+<button onclick="addToCart('Huile Visage',12)">Ajouter</button>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/300" alt="rouge">
+<h3>Rouge à lèvres</h3>
+<p class="price">10 €</p>
+<button onclick="addToCart('Rouge à lèvres',10)">Ajouter</button>
+</div>
+
+</div>
+
+<footer>
+<p>Email : contact@boutiquebeaute.com</p>
+<p>Paiement sécurisé Stripe / PayPal</p>
+</footer>
+
+<script>
+let cart=[]
+
+function addToCart(name,price){
+cart.push({name,price})
+renderCart()
+}
+
+function renderCart(){
+const list=document.getElementById('cart-items')
+list.innerHTML=''
+let total=0
+
+cart.forEach(item=>{
+const li=document.createElement('li')
+li.textContent=item.name+' - '+item.price+'€'
+list.appendChild(li)
+
+total+=item.price
+})
+
+document.getElementById('total').textContent=total
+}
+
+function checkout(){
+alert('Ici vous connecterez Stripe ou PayPal pour accepter le paiement.')
+}
+</script>
+
+</body>
+</html>
